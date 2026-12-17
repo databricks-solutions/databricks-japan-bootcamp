@@ -123,7 +123,7 @@ SCHEMA = dbutils.widgets.get("schema").strip()
 EXISTING_SERVICE = dbutils.widgets.get("existing_service").strip()
 
 # UIで選択するモデルと同じ名前にします。個人のサービス名は設定しません。
-# Smart Routingの対象モデルは変わることがあります。公開時にエラーが出たら、表示された対象モデルへ変更してください。
+# Smart Routingの対象モデルは随時更新されるため、この一覧も最新の対象モデルに合わせて更新しています（2026年12月17日時点）。
 SYSTEM_MODELS = [
     "system.ai.claude-opus-5-5",
     "system.ai.claude-sonnet-5-5",
