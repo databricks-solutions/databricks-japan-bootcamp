@@ -143,7 +143,7 @@
 # MAGIC | **[Unity Gateway Managed Configuration](https://docs.databricks.com/aws/ja/ai-gateway/coding-agent-configure-govern)** | ワークスペース／ワークスペース管理者 | セクション1以降のCoding Agent設定。必須 |
 # MAGIC | **[Governance Hub](https://docs.databricks.com/aws/ja/admin/governance-hub#enable-governance-hub)** | アカウントコンソール／アカウント管理者 | 本編3の予算作成。開催前に有効化すると、参加者はワークスペース管理者として自分のワークスペースの予算を作成できる |
 # MAGIC | **[Unity Gateway Service Policies](https://docs.databricks.com/aws/ja/data-governance/unity-catalog/service-policies/create-service-policy#prerequisites)** | ワークスペース／ワークスペース管理者 | セクション4のポリシー作成・利用。有効化済みならそのまま使用 |
-# MAGIC | **[Enhanced Unity Gateway](https://docs.databricks.com/aws/ja/ai-gateway/unified-trace-table#requirements)** | アカウントコンソール／アカウント管理者 | [Smart Routing](https://docs.databricks.com/aws/ja/ai-gateway/coding-agent-model-selection#smart-routing)、[Smart defaults](https://docs.databricks.com/aws/ja/ai-gateway/coding-agent-costs#adjust-recommendations-as-spending-increases)、[統合トレース](https://docs.databricks.com/aws/ja/ai-gateway/unified-trace-table#enable-the-unified-trace-table) |
+# MAGIC | **[Enhanced Unity Gateway](https://docs.databricks.com/aws/ja/ai-gateway/unified-trace-table#requirements)** | アカウントコンソール／アカウント管理者 | [Smart Routing](https://docs.databricks.com/aws/ja/ai-gateway/coding-agent-model-selection#smart-routing)、[Smart defaults](https://docs.databricks.com/aws/ja/ai-gateway/coding-agent-costs#adjust-recommendations-as-spending-increases)、[統合トレース](https://docs.databricks.com/aws/ja/ai-gateway/unified-trace-table#enable-the-unified-trace-table)、[Insights（Beta）](https://docs.databricks.com/aws/ja/ai-gateway/insights) |
 # MAGIC
 # MAGIC 表の「設定する場所」はプレビューを有効にする場所です。**Enhanced Unity Gatewayはアカウント単位で有効化**しますが、Coding Agentの公開設定はワークスペース単位、統合トレースの保存先はメタストア単位で別途設定します。Smart Routingは有効化後、ワークスペースへの反映に1～2分かかる場合があります。
 # MAGIC
@@ -173,7 +173,7 @@
 # MAGIC | `existing_service` | 既存サービスを再利用する場合だけ完全修飾名を指定。通常は空欄 |
 # MAGIC | `budget_id` | 本編3で予算を作成した後、3.1を試す場合だけ入力。3.1のセルがその場で最新値を読むため、0.2の再実行は不要 |
 # MAGIC | `analysis_start_utc` | 初回実行時刻が初期値。演習開始前に0.2を実行し、過去の記録を使う場合だけ開始時刻を変更 |
-# MAGIC | `SYSTEM_MODELS` | 開催環境で提供される、Messages API対応の`system.ai`モデルを2～3個指定。講師は開催前に確認 |
+# MAGIC | `SYSTEM_MODELS` | 開催環境で提供される、Messages API対応の`system.ai`モデルを2～3個指定。Smart Routingを使う場合は対象モデルを2つ以上含める（対象外のモデルだと設定の公開時にエラーになり、対象モデルが表示される）。講師は開催前に確認 |
 # MAGIC
 # MAGIC ### 作成済みのサービスを再利用する場合
 # MAGIC

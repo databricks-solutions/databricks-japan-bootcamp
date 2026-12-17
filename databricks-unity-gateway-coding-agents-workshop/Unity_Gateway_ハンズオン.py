@@ -123,10 +123,11 @@ SCHEMA = dbutils.widgets.get("schema").strip()
 EXISTING_SERVICE = dbutils.widgets.get("existing_service").strip()
 
 # UIで選択するモデルと同じ名前にします。個人のサービス名は設定しません。
+# Smart Routingの対象モデルは随時更新されるため、この一覧も最新の対象モデルに合わせて更新しています（2026年12月17日時点）。
 SYSTEM_MODELS = [
-    "system.ai.claude-opus-5",
-    "system.ai.claude-sonnet-5",
-    "system.ai.claude-haiku-4-5",
+    "system.ai.claude-opus-5-5",
+    "system.ai.claude-sonnet-5-5",
+    "system.ai.claude-haiku-5-5",
 ]
 
 w = WorkspaceClient()
@@ -549,7 +550,7 @@ else:
 # MAGIC | GLM 5.3 | `system.ai.databricks-glm-5-3` |
 # MAGIC | Kimi K3 | `system.ai.databricks-kimi-k3` |
 # MAGIC
-# MAGIC これらは2026年11月10日に開催環境の対応APIと配信先を確認した例です。前半のCoding Agentモデル一覧に指定する`system.ai.claude-haiku-4-5`などの**モデルサービス名**と、上表の**配信先モデル名**は異なります。モデルの提供状況は環境に合わせて確認してください。
+# MAGIC これらは2026年11月10日に開催環境の対応APIと配信先を確認した例です。前半のCoding Agentモデル一覧に指定する`system.ai.claude-haiku-5-5`などの**モデルサービス名**と、上表の**配信先モデル名**は異なります。モデルの提供状況は環境に合わせて確認してください。
 # MAGIC
 # MAGIC API対応を確認できても、ツール呼び出しやコード実行を含む動作はモデルごとに確認が必要です。セクション4.5の通常操作とポリシーの両方を試します。サービスの配信先を変更しても、自作サービスがSmart Routingの対象になるわけではありません。
 # MAGIC
@@ -823,6 +824,14 @@ print(analysis_prompt)
 # MAGIC ### 6.4 同じデータをチームで活用する（2分）
 # MAGIC
 # MAGIC 同じUCテーブルや分析用VIEWを **Genie Agent** に登録すれば、管理者やチームの利用者が自然言語で継続的に分析できます。**AI/BIダッシュボード**で利用状況を可視化することもできます。共有する範囲・本文の扱い・UCのアクセス制御を準備してから展開します。この演習では、まずGenie Codeで同じ記録を分析できれば完了です。
+# MAGIC
+# MAGIC ### 参考：Unity Gateway Insights（Beta）
+# MAGIC
+# MAGIC 同じ統合トレースから、**Unity Gateway > Observability > Insights** でレポートを生成することもできます。Genie Codeがセッションをサンプリングし、作業の種類ごとのトークンの使われ方、コンテキストの肥大化やモデルの選び方などの削減候補、繰り返し使われる作業手順をまとめます。生成には15～20分ほどかかるため、この演習では紹介のみとします。
+# MAGIC
+# MAGIC 利用には、Enhanced Unity Gatewayの有効化、統合トレースの初期設定と閲覧権限、SQL Warehouseの`CAN USE`が必要です。統合トレースを準備していない環境では利用できません。
+# MAGIC
+# MAGIC 参考: [Insightsで利用状況を分析する](https://docs.databricks.com/aws/ja/ai-gateway/insights) / [リリースノート（2026年11月）](https://docs.databricks.com/aws/en/release-notes/product/2026/november#analyze-agent-usage-and-find-wasted-tokens-with-unity-gateway-insights-beta)
 
 # COMMAND ----------
 
