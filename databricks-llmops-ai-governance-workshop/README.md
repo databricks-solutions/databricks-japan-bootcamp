@@ -353,7 +353,9 @@ from databricks.sdk.service.sql import State
 
 # 指定したカタログ・スキーマを準備（作成済みならそのまま使用）
 try:
-    spark.sql(f"CREATE CATALOG IF NOT EXISTS `{CATALOG}`")
+    # 既存カタログは作成しない（CREATE CATALOG権限がなくても既存カタログを利用できる）
+    if not spark.sql(f"SHOW CATALOGS LIKE '{CATALOG}'").count():
+        spark.sql(f"CREATE CATALOG IF NOT EXISTS `{CATALOG}`")
     spark.sql(f"CREATE SCHEMA IF NOT EXISTS `{CATALOG}`.`{SCHEMA}`")
     spark.sql(f"USE CATALOG `{CATALOG}`")
     spark.sql(f"USE SCHEMA `{SCHEMA}`")
